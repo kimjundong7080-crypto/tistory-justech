@@ -1,0 +1,31 @@
+/* JUSTECH Tistory Theme - 헤더 스크롤 상태, 모바일 메뉴 토글 */
+(function () {
+  var hd = document.getElementById('hd');
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('gnav');
+
+  function onScroll() {
+    if (!hd) return;
+    if (window.pageYOffset > 8) hd.classList.add('scrolled');
+    else hd.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  function closeMenu() {
+    document.body.classList.remove('menu-open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      var open = document.body.classList.toggle('menu-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target && e.target.tagName === 'A') closeMenu();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMenu();
+    });
+  }
+})();

@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<skin>
+	<information>
+		<name>JUSTECH</name>
+		<version>1.0</version>
+		<description>
+			<![CDATA[ 져스텍(JUSTECH) 브랜드 스타일의 티스토리 블로그 테마. 다크 히어로, 카드형 글 목록, 가독성 높은 본문, 전화/문자 상담 버튼을 담았습니다. ]]>
+		</description>
+		<license>
+			<![CDATA[ MIT License ]]>
+		</license>
+	</information>
+	<author>
+		<name>JUSTECH</name>
+		<homepage></homepage>
+		<email></email>
+	</author>
+	<default>
+		<recentEntries>4</recentEntries>
+		<recentComments>4</recentComments>
+		<recentTrackbacks>3</recentTrackbacks>
+		<itemsOnGuestbook>4</itemsOnGuestbook>
+		<tagsInCloud>20</tagsInCloud>
+		<sortInCloud>3</sortInCloud>
+		<expandComment>8</expandComment>
+		<lengthOfRecentNotice>50</lengthOfRecentNotice>
+		<lengthOfRecentEntry>70</lengthOfRecentEntry>
+		<lengthOfRecentComment>50</lengthOfRecentComment>
+		<lengthOfLink>30</lengthOfLink>
+		<commentMessage>
+			<none>0</none>
+			<single>1</single>
+		</commentMessage>
+		<contentWidth>700</contentWidth>
+		<entriesOnPage>10</entriesOnPage>
+		<entriesOnList>8</entriesOnList>
+		<showListOnCategory>2</showListOnCategory>
+		<showListOnHome>2</showListOnHome>
+		<showListLock>1</showListLock>
+		<liststyle>thumbnail</liststyle>
+	</default>
+	<liststyle>
+		<item>
+			<label>베이직 타입</label>
+			<value>thumbnail</value>
+		</item>
+		<item>
+			<label>이미지 크기 고정 타입</label>
+			<value>crop</value>
+		</item>
+	</liststyle>
+	<variables>
+		<variablegroup name="브랜드">
+			<variable>
+				<name>logoImage</name>
+				<label>헤더 로고 이미지</label>
+				<description>비우면 기본 져스텍 로고를 사용합니다.</description>
+				<type>IMAGE</type>
+				<option></option>
+				<default></default>
+			</variable>
+			<variable>
+				<name>phone</name>
+				<label>대표번호 (전화 상담)</label>
+				<description>전화 버튼과 문자 버튼에 연결되는 번호입니다.</description>
+				<type>STRING</type>
+				<option></option>
+				<default></default>
+			</variable>
+			<variable>
+				<name>sms</name>
+				<label>문자 상담 번호</label>
+				<description>사진 문자 보내기 버튼에 연결되는 휴대폰 번호입니다.</description>
+				<type>STRING</type>
+				<option></option>
+				<default></default>
+			</variable>
+		</variablegroup>
+
+		<variablegroup name="홈 히어로">
+			<variable>
+				<name>heroImage</name>
+				<label>배경 이미지</label>
+				<description>비우면 기본 져스텍 대표 이미지를 사용합니다.</description>
+				<type>IMAGE</type>
+				<option></option>
+				<default></default>
+			</variable>
+			<variable>
+				<name>heroTitle1</name>
+				<label>제목 1줄</label>
+				<description>히어로 제목의 첫 줄입니다. (흰색)</description>
+				<type>STRING</type>
+				<option></option>
+				<default>문이 열리지 않을 때,</default>
+			</variable>
+			<variable>
+				<name>heroTitle2</name>
+				<label>제목 2줄 (강조)</label>
+				<description>히어로 제목의 둘째 줄입니다. (빨간색)</description>
+				<type>STRING</type>
+				<option></option>
+				<default>져스텍이 해결합니다</default>
+			</variable>
+			<variable>
+				<name>heroLead</name>
+				<label>소개 문구</label>
+				<description></description>
+				<type>STRING</type>
+				<option></option>
+				<default>져스텍은 방화문, 현관문, 강화유리문, 자동문, 셔터, 폴딩도어, 중문, 창호를 수리하고 시공하는 문 전문 브랜드입니다. 현장에서 고장 원인을 먼저 진단하고, 꼭 필요한 부품 교체와 조정부터 안내합니다.</default>
+			</variable>
+		</variablegroup>
+
+		<variablegroup name="푸터">
+			<variable>
+				<name>footerInfo1</name>
+				<label>푸터 정보 1</label>
+				<description></description>
+				<type>STRING</type>
+				<option></option>
+				<default>상호: 져스텍</default>
+			</variable>
+			<variable>
+				<name>footerInfo2</name>
+				<label>푸터 정보 2</label>
+				<description></description>
+				<type>STRING</type>
+				<option></option>
+				<default></default>
+			</variable>
+			<variable>
+				<name>footerInfo3</name>
+				<label>푸터 정보 3</label>
+				<description></description>
+				<type>STRING</type>
+				<option></option>
+				<default></default>
+			</variable>
+			<variable>
+				<name>footerLink1Name</name>
+				<label>외부링크1 이름</label>
+				<description></description>
+				<type>STRING</type>
+				<option></option>
+				<default></default>
+			</variable>
+			<variable>
+				<name>footerLink1Url</name>
+				<label>외부링크1 URL</label>
+				<description></description>
+				<type>STRING</type>
+				<option></option>
+				<default></default>
+			</variable>
+			<variable>
+				<name>footerLink2Name</name>
+				<label>외부링크2 이름</label>
+				<description></description>
+				<type>STRING</type>
+				<option></option>
+				<default></default>
+			</variable>
+			<variable>
+				<name>footerLink2Url</name>
+				<label>외부링크2 URL</label>
+				<description></description>
+				<type>STRING</type>
+				<option></option>
+				<default></default>
+			</variable>
+			<variable>
+				<name>footerLink3Name</name>
+				<label>외부링크3 이름</label>
+				<description></description>
+				<type>STRING</type>
+				<option></option>
+				<default></default>
+			</variable>
+			<variable>
+				<name>footerLink3Url</name>
+				<label>외부링크3 URL</label>
+				<description></description>
+				<type>STRING</type>
+				<option></option>
+				<default></default>
+			</variable>
+			<variable>
+				<name>footerCopyright</name>
+				<label>푸터 문구</label>
+				<description></description>
+				<type>STRING</type>
+				<option></option>
+				<default>© JUSTECH. All rights reserved.</default>
+			</variable>
+		</variablegroup>
+	</variables>
+</skin>

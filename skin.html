@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>[##_page_title_##]</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E1116">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kimjundong7080-crypto/tistory-justech@v1/style.css">
+  <link rel="icon" href="https://cdn.jsdelivr.net/gh/kimjundong7080-crypto/tistory-justech@v1/images/favicon.png">
+  <script src="https://cdn.jsdelivr.net/gh/kimjundong7080-crypto/tistory-justech@v1/script.js" defer></script>
+  <link rel="alternate" type="application/rss+xml" title="[##_title_##]" href="[##_rss_url_##]">
+  <script src="//t1.daumcdn.net/tistory_admin/lib/jquery/jquery-1.12.4.min.js"></script>
+</head>
+
+<body id="[##_body_id_##]">
+<s_t3>
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<!-- header -->
+<header id="hd" class="site-header">
+  <div class="wrap hd">
+    <a href="[##_blog_link_##]" class="logo" aria-label="[##_title_##] 홈">
+      <s_if_var_logoImage>
+        <img src="[##_var_logoImage_##]" alt="[##_title_##]">
+      </s_if_var_logoImage>
+      <s_not_var_logoImage>
+        <img src="https://cdn.jsdelivr.net/gh/kimjundong7080-crypto/tistory-justech@v1/images/logo.png" alt="[##_title_##]">
+      </s_not_var_logoImage>
+    </a>
+
+    <nav id="gnav" class="gnav" aria-label="주요 메뉴">
+      <a href="[##_blog_link_##]">홈</a>
+      [##_blog_menu_##]
+    </nav>
+
+    <div class="hd-call">
+      <s_if_var_phone>
+        <a class="hd-tel" href="tel:[##_var_phone_##]">[##_var_phone_##]</a>
+        <a class="btn btn-red btn-sm" href="tel:[##_var_phone_##]">전화 상담</a>
+      </s_if_var_phone>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<!-- // header -->
+
+[##_revenue_list_upper_##]
+
+<!-- 홈 히어로 (홈에서만 노출) -->
+<section class="hero" aria-label="져스텍 소개">
+  <figure class="hero-bg">
+    <s_if_var_heroImage>
+      <img src="[##_var_heroImage_##]" alt="">
+    </s_if_var_heroImage>
+    <s_not_var_heroImage>
+      <img src="https://cdn.jsdelivr.net/gh/kimjundong7080-crypto/tistory-justech@v1/images/hero.webp" alt="">
+    </s_not_var_heroImage>
+  </figure>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">DOOR CARE SERVICE</span>
+      <h1>[##_var_heroTitle1_##]<br><span class="r">[##_var_heroTitle2_##]</span></h1>
+      <p class="lead">[##_var_heroLead_##]</p>
+      <div class="hero-cta">
+        <s_if_var_phone>
+          <a class="btn btn-red" href="tel:[##_var_phone_##]">대표번호 [##_var_phone_##]</a>
+        </s_if_var_phone>
+        <s_if_var_sms>
+          <a class="btn btn-line" href="sms:[##_var_sms_##]">사진 문자 보내기</a>
+        </s_if_var_sms>
+      </div>
+      <div class="stats" role="list">
+        <div role="listitem"><b>현장<small>진단</small></b><span>고장 원인 먼저 확인</span></div>
+        <div role="listitem"><b>정품<small>부품</small></b><span>필요한 부품만 교체</span></div>
+        <div role="listitem"><b>전 지역</b><span>방문 상담</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="trust" aria-label="져스텍 특징">
+  <ul class="wrap">
+    <li>현장 경험 많은 기술진</li>
+    <li>접수부터 시공까지 직접 관리</li>
+    <li>가정, 상가, 기업 유지보수</li>
+  </ul>
+</div>
+<!-- // 홈 히어로 -->
+
+<!-- container -->
+<div class="wrap layout">
+
+  <main id="main" class="main">
+
+    <!-- s_list / 홈, 카테고리, 검색, 보관함 목록 -->
+    <s_list>
+      <div class="list-head">
+        <span class="eyebrow">Post</span>
+        <h2 class="list-title">[##_list_conform_##] <span>[##_list_count_##]</span></h2>
+      </div>
+
+      <div class="post-grid">
+        <s_list_rep>
+          <article class="post-card">
+            <a href="[##_list_rep_link_##]" class="pc-thumb">
+              <s_list_rep_thumbnail>
+                <img src="[##_list_rep_thumbnail_raw_url_##]" alt="[##_list_rep_title_text_##]" loading="lazy">
+              </s_list_rep_thumbnail>
+            </a>
+            <div class="pc-body">
+              <div class="pc-meta">
+                <a href="[##_list_rep_category_link_##]" class="pc-cat">[##_list_rep_category_##]</a>
+                <span class="pc-date">[##_list_rep_regdate_##]</span>
+                <s_rp_count><span class="pc-reply">[##_list_rep_rp_cnt_##]</span></s_rp_count>
+              </div>
+              <a href="[##_list_rep_link_##]" class="pc-link">
+                <strong class="pc-title">[##_list_rep_title_##]</strong>
+                <p class="pc-sum">[##_list_rep_summary_##]</p>
+              </a>
+            </div>
+          </article>
+        </s_list_rep>
+      </div>
+
+      <s_list_empty>
+        <div class="empty-box">
+          <div class="empty-search"><strong>검색 결과가 없습니다.</strong><span>단어의 철자와 띄어쓰기를 확인해 보세요.</span></div>
+          <div class="empty-tag"><strong>태그에 해당하는 글이 없습니다.</strong><span>다른 태그를 선택하시거나 검색을 이용해 보세요.</span></div>
+          <div class="empty-category"><strong>카테고리에 해당하는 글이 없습니다.</strong><span>다른 카테고리를 선택해 보세요.</span></div>
+          <div class="empty-archive"><strong>선택한 기간에 등록된 글이 없습니다.</strong></div>
+        </div>
+      </s_list_empty>
+    </s_list>
+    <!-- // s_list -->
+
+    <!-- s_article_rep / 글 보기 -->
+    <s_article_rep>
+      <s_permalink_article_rep>
+        <article class="post">
+          <header class="post-head">
+            <a href="[##_article_rep_category_link_##]" class="eyebrow">[##_article_rep_category_##]</a>
+            <h1 class="post-title">[##_article_rep_title_##]</h1>
+            <div class="post-meta">
+              <span class="writer">[##_article_rep_author_##]</span>
+              <span class="date">[##_article_rep_date_##]</span>
+              [##_s_ad_isolation_##]
+            </div>
+          </header>
+
+          <div class="article-view" id="article-view">
+            [##_article_rep_desc_##]
+          </div>
+
+          <footer class="post-foot">
+            <s_tag_label>
+              <div class="post-tags">[##_tag_label_rep_##]</div>
+            </s_tag_label>
+
+            <nav class="post-nav" aria-label="다른 글">
+              <ul>
+                <li>
+                  <s_article_prev>
+                    <a href="[##_article_prev_link_##]"><span>이전글</span><strong>[##_article_prev_title_##]</strong></a>
+                  </s_article_prev>
+                </li>
+                <li>
+                  <s_article_next>
+                    <a href="[##_article_next_link_##]"><span>다음글</span><strong>[##_article_next_title_##]</strong></a>
+                  </s_article_next>
+                </li>
+              </ul>
+            </nav>
+
+            <s_article_related>
+              <div class="related">
+                <h3>관련글</h3>
+                <ul>
+                  <s_article_related_rep>
+                    <li>
+                      <a href="[##_article_related_rep_link_##]">
+                        <strong>[##_article_related_rep_title_##]</strong>
+                        <span>[##_article_related_rep_date_##]</span>
+                      </a>
+                    </li>
+                  </s_article_related_rep>
+                </ul>
+              </div>
+            </s_article_related>
+
+            <div class="post-comments">
+              <s_rp>
+                [##_comment_group_##]
+              </s_rp>
+            </div>
+          </footer>
+        </article>
+      </s_permalink_article_rep>
+    </s_article_rep>
+    <!-- // s_article_rep -->
+
+    <!-- s_article_protected / 보호글 -->
+    <s_article_protected>
+      <s_permalink_article_rep>
+        <article class="post">
+          <header class="post-head">
+            <span class="eyebrow">Protected</span>
+            <h1 class="post-title">[##_article_rep_title_##]</h1>
+            <div class="post-meta">
+              <span class="date">[##_article_rep_date_##]</span>
+              <span>[##_article_rep_category_##]</span>
+            </div>
+          </header>
+          <div class="article-view">
+            <div class="protected-box">
+              <p><strong>보호되어 있는 글입니다.</strong><span>내용을 보시려면 비밀번호를 입력하세요.</span></p>
+              <form class="protected-form" onsubmit="[##_article_dissolve_##]">
+                <input type="password" id="[##_article_password_##]" name="[##_article_password_##]" value="" placeholder="비밀번호">
+                <button type="submit">확인</button>
+              </form>
+            </div>
+          </div>
+        </article>
+      </s_permalink_article_rep>
+    </s_article_protected>
+    <!-- // s_article_protected -->
+
+    <!-- s_page_rep / 고정 페이지 -->
+    <s_page_rep>
+      <s_permalink_article_rep>
+        <article class="post">
+          <header class="post-head">
+            <span class="eyebrow">Page</span>
+            <h1 class="post-title">[##_article_rep_title_##]</h1>
+            <div class="post-meta">
+              <span class="date">[##_article_rep_date_##]</span>
+            </div>
+          </header>
+          <div class="article-view" id="article-view">
+            [##_article_rep_desc_##]
+          </div>
+        </article>
+      </s_permalink_article_rep>
+    </s_page_rep>
+    <!-- // s_page_rep -->
+
+    <!-- s_notice_rep / 공지사항 -->
+    <s_notice_rep>
+      <s_index_article_rep>
+        <div class="post-grid notice-grid">
+          <article class="post-card">
+            <a href="[##_notice_rep_link_##]" class="pc-thumb">
+              <s_notice_rep_thumbnail>
+                <img src="[##_notice_rep_thumbnail_url_##]" alt="[##_notice_rep_title_##]" loading="lazy">
+              </s_notice_rep_thumbnail>
+            </a>
+            <div class="pc-body">
+              <div class="pc-meta">
+                <span class="pc-cat">공지사항</span>
+                <span class="pc-date">[##_notice_rep_simple_date_##]</span>
+              </div>
+              <a href="[##_notice_rep_link_##]" class="pc-link">
+                <strong class="pc-title">[##_notice_rep_title_##]</strong>
+                <p class="pc-sum">[##_notice_rep_summary_##]</p>
+              </a>
+            </div>
+          </article>
+        </div>
+      </s_index_article_rep>
+
+      <s_permalink_article_rep>
+        <article class="post">
+          <header class="post-head">
+            <span class="eyebrow">공지사항</span>
+            <h1 class="post-title">[##_notice_rep_title_##]</h1>
+            <div class="post-meta">
+              <span class="writer">[##_notice_rep_author_##]</span>
+              <span class="date">[##_notice_rep_date_##]</span>
+            </div>
+          </header>
+          <div class="article-view" id="article-view">
+            [##_notice_rep_desc_##]
+          </div>
+          <footer class="post-foot">
+            <div class="post-comments">
+              <s_rp>
+                [##_comment_group_##]
+              </s_rp>
+            </div>
+          </footer>
+        </article>
+      </s_permalink_article_rep>
+    </s_notice_rep>
+    <!-- // s_notice_rep -->
+
+    <!-- s_tag / 태그 페이지 -->
+    <s_tag>
+      <div class="list-head">
+        <span class="eyebrow">Tag</span>
+        <h2 class="list-title">태그 <span>[##_tag_name_##]</span></h2>
+      </div>
+      <div class="tag-cloud">
+        <s_tag_rep>
+          <a href="[##_tag_link_##]" class="[##_tag_class_##]">#[##_tag_name_##]</a>
+        </s_tag_rep>
+      </div>
+    </s_tag>
+    <!-- // s_tag -->
+
+    <!-- s_guest / 방명록 -->
+    <s_guest>
+      <div class="list-head">
+        <span class="eyebrow">Guestbook</span>
+        <h2 class="list-title">방명록</h2>
+      </div>
+      <div class="post-comments">
+        [##_guestbook_group_##]
+      </div>
+    </s_guest>
+    <!-- // s_guest -->
+
+    <!-- s_paging / 페이지 목록 -->
+    <s_paging>
+      <nav class="paging" aria-label="페이지 목록">
+        <a [##_prev_page_##] class="pg-arrow [##_no_more_prev_##]">이전</a>
+        <div class="pg-nums">
+          <s_paging_rep>
+            <a [##_paging_rep_link_##] class="pg-num">[##_paging_rep_link_num_##]</a>
+          </s_paging_rep>
+        </div>
+        <a [##_next_page_##] class="pg-arrow [##_no_more_next_##]">다음</a>
+      </nav>
+    </s_paging>
+    <!-- // s_paging -->
+
+  </main>
+
+  <!-- aside -->
+  <aside class="aside" aria-label="블로그 메뉴와 위젯">
+    <s_sidebar>
+      <s_sidebar_element>
+        <!-- 검색 -->
+        <div class="side-box side-search">
+          <form action="[##_blog_link_##]search/" method="get">
+            <input type="text" name="search" placeholder="블로그 내 검색" aria-label="블로그 내 검색" value="">
+            <button type="submit">검색</button>
+          </form>
+        </div>
+      </s_sidebar_element>
+
+      <s_sidebar_element>
+        <!-- 카테고리 -->
+        <div class="side-box side-category">
+          <h3 class="side-title">카테고리</h3>
+          [##_category_list_##]
+        </div>
+      </s_sidebar_element>
+
+      <s_sidebar_element>
+        <!-- 최근글 -->
+        <div class="side-box side-recent">
+          <h3 class="side-title">최근글</h3>
+          <ul>
+            <s_rctps_rep>
+              <li>
+                <a href="[##_rctps_rep_link_##]">
+                  <s_rctps_rep_thumbnail>
+                    <span class="thumb" style="background-image:url('[##_rctps_rep_thumbnail_##]')"></span>
+                  </s_rctps_rep_thumbnail>
+                  <span class="side-post">
+                    <strong>[##_rctps_rep_title_##]</strong>
+                    <span class="side-date">[##_rctps_rep_date_##]</span>
+                  </span>
+                </a>
+              </li>
+            </s_rctps_rep>
+          </ul>
+        </div>
+      </s_sidebar_element>
+
+      <s_sidebar_element>
+        <!-- 최근댓글 -->
+        <div class="side-box side-comment">
+          <h3 class="side-title">최근댓글</h3>
+          <ul>
+            <s_rctrp_rep>
+              <li>
+                <a href="[##_rctrp_rep_link_##]">
+                  <strong>[##_rctrp_rep_desc_##]</strong>
+                  <span class="side-date">[##_rctrp_rep_name_##]</span>
+                </a>
+              </li>
+            </s_rctrp_rep>
+          </ul>
+        </div>
+      </s_sidebar_element>
+
+      <s_sidebar_element>
+        <!-- 공지사항 -->
+        <s_rct_notice>
+          <div class="side-box side-notice">
+            <h3 class="side-title">공지사항</h3>
+            <ul>
+              <s_rct_notice_rep>
+                <li><a href="[##_notice_rep_link_##]">[##_notice_rep_title_##]</a></li>
+              </s_rct_notice_rep>
+            </ul>
+          </div>
+        </s_rct_notice>
+      </s_sidebar_element>
+
+      <s_sidebar_element>
+        <!-- 태그 클라우드 -->
+        <div class="side-box side-tag">
+          <h3 class="side-title">태그</h3>
+          <div class="tag-cloud">
+            <s_random_tags>
+              <a href="[##_tag_link_##]" class="[##_tag_class_##]">[##_tag_name_##]</a>
+            </s_random_tags>
+          </div>
+        </div>
+      </s_sidebar_element>
+
+      <s_sidebar_element>
+        <!-- 글 보관함 -->
+        <div class="side-box side-archive">
+          <h3 class="side-title">글 보관함</h3>
+          <ul>
+            <s_archive_rep>
+              <li><a href="[##_archive_rep_link_##]">[##_archive_rep_date_##]</a></li>
+            </s_archive_rep>
+          </ul>
+        </div>
+      </s_sidebar_element>
+    </s_sidebar>
+  </aside>
+  <!-- // aside -->
+
+</div>
+<!-- // container -->
+
+[##_revenue_list_lower_##]
+
+<!-- footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand"><span class="foot-dot"></span>[##_title_##]</div>
+    <s_if_var_footerInfo1><p>[##_var_footerInfo1_##]</p></s_if_var_footerInfo1>
+    <s_if_var_footerInfo2><p>[##_var_footerInfo2_##]</p></s_if_var_footerInfo2>
+    <s_if_var_footerInfo3><p>[##_var_footerInfo3_##]</p></s_if_var_footerInfo3>
+    <nav class="foot-nav" aria-label="바닥 메뉴">
+      <s_if_var_footerLink1Name><a href="[##_var_footerLink1Url_##]">[##_var_footerLink1Name_##]</a></s_if_var_footerLink1Name>
+      <s_if_var_footerLink2Name><a href="[##_var_footerLink2Url_##]">[##_var_footerLink2Name_##]</a></s_if_var_footerLink2Name>
+      <s_if_var_footerLink3Name><a href="[##_var_footerLink3Url_##]">[##_var_footerLink3Name_##]</a></s_if_var_footerLink3Name>
+      <a href="[##_blog_link_##]rss">RSS</a>
+    </nav>
+    <p class="foot-copy">[##_var_footerCopyright_##]</p>
+  </div>
+</footer>
+<!-- // footer -->
+
+</s_t3>
+
+</body>
+</html>
