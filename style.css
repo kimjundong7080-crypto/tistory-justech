@@ -176,6 +176,38 @@ body.menu-open .menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(
 .related li a:hover { border-color: var(--ink); }
 .related li strong { font-size: 15px; font-weight: 700; color: var(--ink); }
 .related li span { flex: none; font-size: 13px; color: var(--muted); }
+
+/* ===== 글 하단(post-foot) 꾸미기 ===== */
+.post-foot {
+  margin-top: 56px;
+  padding: 32px;
+  background: linear-gradient(180deg, #fff, var(--paper));
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: 0 24px 48px -36px rgba(14, 17, 22, .35);
+}
+.post-foot > * + * { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); }
+.post-foot .post-tags a {
+  box-shadow: 0 4px 10px -6px rgba(14, 17, 22, .25);
+}
+.post-foot .post-nav li a {
+  background: var(--paper);
+  box-shadow: 0 8px 18px -14px rgba(14, 17, 22, .3);
+}
+.post-foot .post-nav li a:hover {
+  background: #fff;
+  box-shadow: 0 14px 26px -16px rgba(14, 17, 22, .35);
+}
+.post-foot .related li a {
+  background: var(--paper);
+}
+.post-foot .related li a:hover {
+  background: #fff;
+}
+@media (max-width: 639px) {
+  .post-foot { padding: 22px; margin-top: 40px; }
+  .post-foot > * + * { margin-top: 20px; padding-top: 20px; }
+}
 .post-comments .area-reply { display: block; }
 .protected-box p { display: flex; flex-direction: column; gap: 6px; }
 .protected-box p strong { font-size: 19px; }
