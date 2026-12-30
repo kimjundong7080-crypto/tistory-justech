@@ -458,3 +458,12 @@ body:not(#tt-body-index) main#main > :not(.blog-wrap) { display: none !important
 .side-youtube .yt-meta { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
 .side-youtube .side-more { margin-top: 10px; font-size: 13px; font-weight: 700; }
 .side-youtube .side-more a { color: var(--red); }
+
+/* ===== 다음 글 자동 로드 ===== */
+.auto-load-sentinel {
+  text-align: center;
+  padding: 20px 0 40px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}

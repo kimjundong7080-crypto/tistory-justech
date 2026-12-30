@@ -36,3 +36,91 @@
     });
   }
 })();
+
+/* ===== 글 화면: 다음 글 자동 로드 (무한 스크롤) ===== */
+(function () {
+  var article = document.querySelector('article.post') || document.querySelector('.post');
+  if (!article) return;
+  var nextA = document.querySelector('.post-nav a.next') || document.querySelector('.post-nav a[href*="/"]');
+  if (!nextA || !nextA.href) return;
+  var container = article.parentNode;
+  var sentinel = document.createElement('div');
+  sentinel.className = 'auto-load-sentinel';
+  sentinel.textContent = '';
+  container.appendChild(sentinel);
+
+  var isLoading = false;
+  var nextUrl = nextA.href;
+
+  function setCanonical(url) {
+    var link = document.querySelector('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'canonical';
+      document.head.appendChild(link);
+    }
+    link.href = url;
+  }
+  setCanonical(location.href);
+
+  function strip(node) {
+    if (!node) return;
+    var nav = node.querySelector('.post-nav');
+    if (nav) nav.remove();
+    var comments = node.querySelector('.post-comments, #comments, .comments');
+    if (comments) comments.remove();
+    return node;
+  }
+
+  async function loadNext(url) {
+    if (isLoading || !url) return;
+    isLoading = true;
+    sentinel.textContent = '다음 글 불러오는 중...';
+    var pending = url;
+    nextUrl = null;
+    try {
+      var res = await fetch(pending, { credentials: 'same-origin' });
+      var text = await res.text();
+      var doc = new DOMParser().parseFromString(text, 'text/html');
+      var nextArticle = doc.querySelector('article.post') || doc.querySelector('.post');
+      if (!nextArticle) {
+        sentinel.textContent = '더 이상 글이 없습니다.';
+        if (observer) observer.disconnect();
+        return;
+      }
+      var clone = document.importNode(nextArticle, true);
+      strip(clone);
+      container.insertBefore(clone, sentinel);
+
+      var newNext = doc.querySelector('.post-nav a.next');
+      nextUrl = newNext ? newNext.href : null;
+
+      var newTitleEl = clone.querySelector('.post-title, h1, h2');
+      var newTitle = newTitleEl ? newTitleEl.textContent.trim() : document.title;
+      document.title = newTitle;
+      history.pushState({ url: pending }, newTitle, pending);
+      setCanonical(pending);
+
+      if (!nextUrl) {
+        sentinel.textContent = '마지막 글입니다.';
+        if (observer) observer.disconnect();
+      } else {
+        sentinel.textContent = '';
+      }
+    } catch (e) {
+      sentinel.textContent = '불러오기 실패';
+      nextUrl = pending;
+    } finally {
+      isLoading = false;
+    }
+  }
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting && nextUrl) {
+        loadNext(nextUrl);
+      }
+    });
+  }, { rootMargin: '300px' });
+  observer.observe(sentinel);
+})();
