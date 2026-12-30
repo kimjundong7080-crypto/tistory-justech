@@ -149,3 +149,40 @@
     });
   });
 })();
+
+/* ===== 홈 블로그 새 소식: RSS로 실제 글 연결 ===== */
+(function () {
+  var list = document.getElementById('blogList');
+  if (!list) return;
+  fetch('/rss', { credentials: 'same-origin' })
+    .then(function (r) { return r.text(); })
+    .then(function (text) {
+      var doc = new DOMParser().parseFromString(text, 'text/xml');
+      var items = Array.from(doc.querySelectorAll('item')).slice(0, 8);
+      if (!items.length) return;
+      list.innerHTML = items.map(function (item, idx) {
+        var title = (item.querySelector('title')?.textContent || '').trim();
+        var link = (item.querySelector('link')?.textContent || '').trim();
+        var cat = (item.querySelector('category')?.textContent || '').trim();
+        var pub = (item.querySelector('pubDate')?.textContent || '').trim();
+        var desc = (item.querySelector('description')?.textContent || '');
+        var m = desc.match(/<img[^>]+src=["']([^"']+)["']/i);
+        var img = m ? m[1] : '';
+        var date = '';
+        if (pub) {
+          var d = new Date(pub);
+          if (!isNaN(d)) {
+            date = d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
+          }
+        }
+        var isNew = idx === 0 ? '<span class="bc-new">NEW</span>' : '';
+        return '<a class="blog-card" href="' + link + '" target="_blank" rel="noopener">' +
+          '<div class="bc-thumb">' + (img ? '<img src="' + img + '" alt="' + title.replace(/"/g, '&quot;') + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') + '</div>' +
+          '<div class="bc-body">' +
+          '<div class="bc-meta">' + isNew + (date ? '<span>' + date + '</span>' : '') + (cat ? '<span>' + cat + '</span>' : '') + '</div>' +
+          '<b class="bc-title">' + title + '</b>' +
+          '</div></a>';
+      }).join('');
+    })
+    .catch(function () { /* keep empty on failure */ });
+})();
