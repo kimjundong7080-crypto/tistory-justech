@@ -412,3 +412,17 @@ body:not(#tt-body-index) main#main > :not(.blog-wrap) { display: none !important
 .related ul { gap: 8px; }
 .related li a { padding: 14px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-s); transition: border-color .3s, background .3s; }
 .related li a:hover { border-color: var(--ink); background: var(--paper2); }
+
+/* ===== 댓글 영역 정돈 ===== */
+.post-comments { margin-top: 0; }
+.comments-title { font-size: 18px; font-weight: 700; margin: 0 0 16px; color: var(--ink); }
+.post-comments .area_reply,
+.post-comments .comment,
+.post-comments .reply { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-s); padding: 16px 18px; margin-bottom: 10px; }
+.post-comments input,
+.post-comments textarea,
+.post-comments select { border: 1px solid var(--line); border-radius: var(--r-s); padding: 10px 12px; background: #fff; font: inherit; color: var(--text); }
+.post-comments button,
+.post-comments .btn { height: 42px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--red); color: #fff; font-weight: 700; cursor: pointer; }
+.post-comments a { color: var(--red-d); }
+.post-comments img { border-radius: 50%; }
