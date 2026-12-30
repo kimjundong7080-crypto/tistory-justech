@@ -186,3 +186,18 @@
     })
     .catch(function () { /* keep empty on failure */ });
 })();
+
+/* ===== 유튜브 카루셀 좌우 이동 ===== */
+(function () {
+  var grid = document.getElementById('ytGrid');
+  if (!grid) return;
+  var prev = document.querySelector('.yt-prev');
+  var next = document.querySelector('.yt-next');
+  function step(dir) {
+    var card = grid.querySelector('.yt-card');
+    var w = card ? card.offsetWidth + 16 : 300;
+    grid.scrollBy({ left: dir * w, behavior: 'smooth' });
+  }
+  if (prev) prev.addEventListener('click', function () { step(-1); });
+  if (next) next.addEventListener('click', function () { step(1); });
+})();
