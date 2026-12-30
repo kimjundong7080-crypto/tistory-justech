@@ -37,4 +37,4 @@ https://cdn.jsdelivr.net/gh/kimjundong7080-crypto/tistory-justech@v1/images/logo
 
 ## 검증
 
-`main` 푸시 시 GitHub Actions 가 `index.xml` 파싱과 `skin.html` 태그 짝을 확인한다 (`scripts/verify.py`).
+로컬에서 `python scripts/verify.py` 를 실행한다. `index.xml` 파싱, `skin.html` 태그 짝, 변수 사용을 확인한다.
