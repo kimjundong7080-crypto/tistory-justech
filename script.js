@@ -161,11 +161,11 @@
       var items = Array.from(doc.querySelectorAll('item')).slice(0, 8);
       if (!items.length) return;
       list.innerHTML = items.map(function (item, idx) {
-        var title = (item.querySelector('title')?.textContent || '').trim();
-        var link = (item.querySelector('link')?.textContent || '').trim();
-        var cat = (item.querySelector('category')?.textContent || '').trim();
-        var pub = (item.querySelector('pubDate')?.textContent || '').trim();
-        var desc = (item.querySelector('description')?.textContent || '');
+        var title = (item.querySelector('title') ? item.querySelector('title').textContent : '').trim();
+        var link = (item.querySelector('link') ? item.querySelector('link').textContent : '').trim();
+        var cat = (item.querySelector('category') ? item.querySelector('category').textContent : '').trim();
+        var pub = (item.querySelector('pubDate') ? item.querySelector('pubDate').textContent : '').trim();
+        var desc = (item.querySelector('description') ? item.querySelector('description').textContent : '');
         var m = desc.match(/<img[^>]+src=["']([^"']+)["']/i);
         var img = m ? m[1] : '';
         var date = '';
