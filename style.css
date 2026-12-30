@@ -533,6 +533,6 @@ body:not(#tt-body-index) main#main > :not(.blog-wrap) { display: none !important
 
 /* ===== 홈 인스타그램 ===== */
 .ig-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; }
-.ig-card { display: block; aspect-ratio: 1 / 1; border-radius: var(--r-s); overflow: hidden; background: var(--paper2); }
+.ig-card { display: block; aspect-ratio: 1 / 1; border: 8px solid #fff; border-radius: 4px; overflow: hidden; background: #fff; box-shadow: 0 6px 16px rgba(0,0,0,.18); box-sizing: border-box; }
 .ig-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--ease); }
 .ig-card:hover img { transform: scale(1.06); }
