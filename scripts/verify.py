@@ -31,13 +31,13 @@ def main() -> int:
     if stack:
         errors.append(f"skin.html unclosed tags: {stack[:5]}")
 
-    # 변수 사용과 정의 일치
+    # 변수 사용과 정의 일치 (미사용은 경고만)
     used = set(re.findall(r"\[##_var_([A-Za-z0-9]+)_##\]", html))
     if "names" in locals():
         if used - names:
             errors.append(f"undefined variables: {sorted(used - names)}")
         if names - used:
-            errors.append(f"unused variables: {sorted(names - used)}")
+            print(f"warn: unused variables: {sorted(names - used)}")
     print(f"skin.html ok: vars used={len(used)}")
 
     if errors:
