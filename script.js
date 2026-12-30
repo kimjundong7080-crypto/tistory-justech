@@ -124,3 +124,28 @@
   }, { rootMargin: '300px' });
   observer.observe(sentinel);
 })();
+
+/* ===== 홈 유튜브: 호버 1초 후 재생 ===== */
+(function () {
+  var cards = document.querySelectorAll('.yt-card');
+  if (!cards.length) return;
+  cards.forEach(function (card) {
+    var timer = null;
+    card.addEventListener('mouseenter', function () {
+      timer = setTimeout(function () {
+        var iframe = card.querySelector('.yt-player');
+        if (iframe && !iframe.src) {
+          iframe.src = iframe.getAttribute('data-src');
+        }
+        card.classList.add('playing');
+      }, 1000);
+    });
+    card.addEventListener('mouseleave', function () {
+      if (timer) clearTimeout(timer);
+      timer = null;
+      card.classList.remove('playing');
+      var iframe = card.querySelector('.yt-player');
+      if (iframe) iframe.src = '';
+    });
+  });
+})();
