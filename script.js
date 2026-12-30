@@ -166,7 +166,7 @@
         var cat = (item.querySelector('category') ? item.querySelector('category').textContent : '').trim();
         var pub = (item.querySelector('pubDate') ? item.querySelector('pubDate').textContent : '').trim();
         var desc = (item.querySelector('description') ? item.querySelector('description').innerHTML : '');
-        var m = desc.match(/<img[^>]+src=["']([^"']+)["']/i);
+        var m = desc.match(/<img[^>]*?src=["\x27]([^"\x27]+)["\x27]/i);
         var img = m ? m[1] : '';
         var date = '';
         if (pub) {
