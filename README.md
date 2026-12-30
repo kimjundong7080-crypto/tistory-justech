@@ -30,9 +30,9 @@ CSS·파일 업로드는 필요 없다. CSS·JS·이미지는 모두 이 저장�
 ## CDN 주소
 
 ```
-https://cdn.jsdelivr.net/gh/kimjundong7080-crypto/tistory-justech@v1/style.css
-https://cdn.jsdelivr.net/gh/kimjundong7080-crypto/tistory-justech@v1/script.js
-https://cdn.jsdelivr.net/gh/kimjundong7080-crypto/tistory-justech@v1/images/logo.png
+https://cdn.jsdelivr.net/gh/kimjundong7080-crypto/tistory-justech@main/style.css
+https://cdn.jsdelivr.net/gh/kimjundong7080-crypto/tistory-justech@main/script.js
+https://cdn.jsdelivr.net/gh/kimjundong7080-crypto/tistory-justech@main/images/logo.png
 ```
 
 ## 검증
