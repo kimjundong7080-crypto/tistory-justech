@@ -510,3 +510,8 @@ body:not(#tt-body-index) main#main > :not(.blog-wrap) { display: none !important
 }
 .related .rel-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .related .rel-text { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+
+/* ===== 임시: 홈 섹션 구분 핑크 전선 ===== */
+#tt-body-index section + section {
+  border-top: 1px solid #ff5fa2;
+}
